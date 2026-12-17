@@ -1,0 +1,71 @@
+source,split,class,file_count,status
+my-images,not_split,0,33,available
+my-images,not_split,1,33,available
+my-images,not_split,2,33,available
+my-images,not_split,3,33,available
+my-images,not_split,4,33,available
+my-images,not_split,5,33,available
+my-images,not_split,6,33,available
+my-images,not_split,7,33,available
+my-images,not_split,8,33,available
+my-images,not_split,9,33,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,0,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,1,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,2,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,3,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,4,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,5,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,6,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,7,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,8,7000,available
+Task1_Deliverable/01_kaggle_ahcd_upright,extracted source,9,7000,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,0,11,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,1,17,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,2,16,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,3,16,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,4,15,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,5,8,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,6,10,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,7,10,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,8,10,available
+Task1_Deliverable/02_handwritten_cropped,handwritten cropped,9,12,available
+Task1_Deliverable/03_final_dataset_splits/train,train,0,5608,available
+Task1_Deliverable/03_final_dataset_splits/train,train,1,5613,available
+Task1_Deliverable/03_final_dataset_splits/train,train,2,5612,available
+Task1_Deliverable/03_final_dataset_splits/train,train,3,5612,available
+Task1_Deliverable/03_final_dataset_splits/train,train,4,5612,available
+Task1_Deliverable/03_final_dataset_splits/train,train,5,5606,available
+Task1_Deliverable/03_final_dataset_splits/train,train,6,5608,available
+Task1_Deliverable/03_final_dataset_splits/train,train,7,5608,available
+Task1_Deliverable/03_final_dataset_splits/train,train,8,5608,available
+Task1_Deliverable/03_final_dataset_splits/train,train,9,5609,available
+Task1_Deliverable/03_final_dataset_splits/val,val,0,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,1,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,2,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,3,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,4,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,5,700,available
+Task1_Deliverable/03_final_dataset_splits/val,val,6,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,7,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,8,701,available
+Task1_Deliverable/03_final_dataset_splits/val,val,9,701,available
+Task1_Deliverable/03_final_dataset_splits/test,test,0,702,available
+Task1_Deliverable/03_final_dataset_splits/test,test,1,703,available
+Task1_Deliverable/03_final_dataset_splits/test,test,2,703,available
+Task1_Deliverable/03_final_dataset_splits/test,test,3,703,available
+Task1_Deliverable/03_final_dataset_splits/test,test,4,702,available
+Task1_Deliverable/03_final_dataset_splits/test,test,5,702,available
+Task1_Deliverable/03_final_dataset_splits/test,test,6,701,available
+Task1_Deliverable/03_final_dataset_splits/test,test,7,701,available
+Task1_Deliverable/03_final_dataset_splits/test,test,8,701,available
+Task1_Deliverable/03_final_dataset_splits/test,test,9,702,available
+Task1_Deliverable/04_robustness_test_set,robustness,0,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,1,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,2,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,3,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,4,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,5,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,6,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,7,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,8,30,available
+Task1_Deliverable/04_robustness_test_set,robustness,9,30,available
