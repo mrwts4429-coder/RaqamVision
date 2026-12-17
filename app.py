@@ -291,6 +291,10 @@ st.markdown("""
         border: 1.5px solid #C4B5FD !important;
         border-radius: 10px !important;
     }
+    /* تثبيت اتجاه السلايدرز من اليسار لليمين حتى لو المتصفح أو الموبايل بالعربي/RTL */
+    [data-testid="stSlider"], [data-testid="stSlider"] * {
+        direction: ltr !important;
+    }
     [data-testid="stFileUploader"] section {
         background-color: #F8FAFC !important;
         border: 1.5px dashed #8B5CF6 !important;
@@ -458,10 +462,35 @@ with col_input:
         pil_crop = None
         used_st_cropper = False
         if uploaded_image is not None:
+            file_id = str(getattr(uploaded_image, "file_id", getattr(uploaded_image, "name", "")))
+            if st.session_state.get("last_file_id") != file_id:
+                st.session_state["last_file_id"] = file_id
+                st.session_state["img_rot"] = 0
+                st.session_state["img_flip"] = False
+
             pil_in = ImageOps.exif_transpose(Image.open(uploaded_image)).convert("RGB")
+
+            o1, o2, o3 = st.columns(3)
+            with o1:
+                if st.button("↻ Rotate 90°", use_container_width=True, key="btn_rot"):
+                    st.session_state["img_rot"] = (st.session_state.get("img_rot", 0) + 90) % 360
+            with o2:
+                if st.button("⇄ Mirror", use_container_width=True, key="btn_flip"):
+                    st.session_state["img_flip"] = not st.session_state.get("img_flip", False)
+            with o3:
+                if st.button("↺ Reset", use_container_width=True, key="btn_reset_orient"):
+                    st.session_state["img_rot"] = 0
+                    st.session_state["img_flip"] = False
+
+            rot = st.session_state.get("img_rot", 0)
+            if rot:
+                pil_in = pil_in.rotate(-rot, expand=True)
+            if st.session_state.get("img_flip", False):
+                pil_in = ImageOps.mirror(pil_in)
+
             st.markdown("**✂️ Crop Digits Area**")
             pil_crop, used_st_cropper = compute_cropped_pil(
-                pil_in, key_suffix=str(getattr(uploaded_image, "file_id", ""))
+                pil_in, key_suffix=f"{file_id}_{rot}_{st.session_state.get('img_flip', False)}"
             )
 
         run_btn = st.button("🚀 Segment & Recognize Digits", use_container_width=True)
