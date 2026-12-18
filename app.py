@@ -32,8 +32,13 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 LOGO_PATH = BASE_DIR / "logo.png"
 CNN_WEIGHTS = BASE_DIR / "finetuned_cnn.pth"
-RESNET_WEIGHTS = BASE_DIR / "finetuned_resnet18.pth"
+import urllib.request
 
+RESNET_WEIGHTS = BASE_DIR / "finetuned_resnet18.pth"
+RESNET_RELEASE_URL = "https://github.com/mrwts4429-coder/RaqamVision/releases/download/v1.0-weights/finetuned_resnet18.pth"
+
+if not RESNET_WEIGHTS.exists():
+    urllib.request.urlretrieve(RESNET_RELEASE_URL, RESNET_WEIGHTS)
 ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
