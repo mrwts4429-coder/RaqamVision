@@ -1,6 +1,7 @@
 import base64
 import io
 import time
+import urllib.request
 from pathlib import Path
 import cv2
 import numpy as np
@@ -32,18 +33,9 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 LOGO_PATH = BASE_DIR / "logo.png"
 CNN_WEIGHTS = BASE_DIR / "finetuned_cnn.pth"
-import urllib.request
-
 RESNET_WEIGHTS = BASE_DIR / "finetuned_resnet18.pth"
 RESNET_RELEASE_URL = "https://github.com/mrwts4429-coder/RaqamVision/releases/download/v1.0-weights/finetuned_resnet18.pth"
-if not RESNET_WEIGHTS.exists() or RESNET_WEIGHTS.stat().st_size == 0:
-    try:
-        urllib.request.urlretrieve(RESNET_RELEASE_URL, RESNET_WEIGHTS)
-    except Exception as e:
-        st.error(f"تعذّر تحميل ملف ResNet18: {e}")
-        
-if not RESNET_WEIGHTS.exists():
-    urllib.request.urlretrieve(RESNET_RELEASE_URL, RESNET_WEIGHTS)
+
 ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -81,8 +73,21 @@ def load_cnn_model():
 
 @st.cache_resource
 def load_resnet_model():
-    if not RESNET_WEIGHTS.is_file():
-        return None
+    if not RESNET_WEIGHTS.is_file() or RESNET_WEIGHTS.stat().st_size == 0:
+        tmp_path = RESNET_WEIGHTS.with_suffix(".pth.part")
+        req = urllib.request.Request(
+            RESNET_RELEASE_URL,
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp, open(tmp_path, "wb") as f:
+                f.write(resp.read())
+            tmp_path.replace(RESNET_WEIGHTS)
+        except Exception as e:
+            if tmp_path.exists():
+                tmp_path.unlink()
+            raise RuntimeError(f"تعذّر تحميل ملف ResNet18: {e}")
+
     model = models.resnet18(weights=None)
     model.fc = nn.Linear(model.fc.in_features, 10)
     model = model.to(DEVICE)
@@ -585,12 +590,12 @@ if ran_inference:
                 render_prediction_card("Custom CNN (28×28)", digits_28, preds, confs, ms)
 
         elif model_choice == "ResNet18 Transfer Learning (224×224)":
-            res_m = load_resnet_model()
-            if res_m is None:
-                st.error("ملف finetuned_resnet18.pth غير موجود في نفس الفولدر!")
-            else:
+            try:
+                res_m = load_resnet_model()
                 preds, confs, ms = predict_digits(digits_224, res_m, resnet_tf, dot_flags)
                 render_prediction_card("ResNet18 Transfer Learning (224×224)", digits_224, preds, confs, ms)
+            except Exception as e:
+                st.error(str(e))
 
         else:
             # مقارنة حقيقية جنب بعض (Side-by-Side)
@@ -604,12 +609,12 @@ if ran_inference:
                     st.error("ملف finetuned_cnn.pth غير موجود!")
 
             with res_col_res:
-                res_m = load_resnet_model()
-                if res_m:
+                try:
+                    res_m = load_resnet_model()
                     p_res, c_res, ms_res = predict_digits(digits_224, res_m, resnet_tf, dot_flags)
                     render_prediction_card("ResNet18 Transfer Learning (224×224)", digits_224, p_res, c_res, ms_res)
-                else:
-                    st.error("ملف finetuned_resnet18.pth غير موجود!")
+                except Exception as e:
+                    st.error(str(e))
 
 # ----------------------------------
 # 8. Footer
