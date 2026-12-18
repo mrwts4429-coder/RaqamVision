@@ -36,7 +36,12 @@ import urllib.request
 
 RESNET_WEIGHTS = BASE_DIR / "finetuned_resnet18.pth"
 RESNET_RELEASE_URL = "https://github.com/mrwts4429-coder/RaqamVision/releases/download/v1.0-weights/finetuned_resnet18.pth"
-
+if not RESNET_WEIGHTS.exists() or RESNET_WEIGHTS.stat().st_size == 0:
+    try:
+        urllib.request.urlretrieve(RESNET_RELEASE_URL, RESNET_WEIGHTS)
+    except Exception as e:
+        st.error(f"تعذّر تحميل ملف ResNet18: {e}")
+        
 if not RESNET_WEIGHTS.exists():
     urllib.request.urlretrieve(RESNET_RELEASE_URL, RESNET_WEIGHTS)
 ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
